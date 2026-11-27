@@ -316,17 +316,22 @@
       <h1>商店活動上架手冊</h1>
       <ol>
         <li><a href="#about">1. 用途與範圍</a></li>
-        <li><a href="#flow">2. 端到端流程</a></li>
         <li>
-          <a href="#single">3. 單活動上架</a>
+          <a href="#single">2. 單活動上架</a>
           <ol class="sub">
-            <li><a href="#single-bookyay">3.1 Bookyay</a></li>
-            <li><a href="#single-studio">3.2 Creator Studio</a></li>
-            <li><a href="#single-frontend">3.3 前台驗收</a></li>
+            <li><a href="#single-bookyay">2.1 Bookyay</a></li>
+            <li><a href="#single-studio">2.2 Creator Studio</a></li>
+            <li><a href="#single-frontend">2.3 前台驗收</a></li>
           </ol>
         </li>
-        <li><a href="#bundle">4. 組合票（套組）</a></li>
-        <li><a href="#checklist">5. 上架前檢查清單</a></li>
+        <li>
+          <a href="#bundle">3. 組合票（套組）</a>
+          <ol class="sub">
+            <li><a href="#bundle-bookyay">3.1 Bookyay</a></li>
+            <li><a href="#bundle-studio">3.2 Creator Studio</a></li>
+          </ol>
+        </li>
+        <li><a href="#checklist">4. 上架前檢查清單</a></li>
       </ol>
     </nav>
 
@@ -343,32 +348,10 @@
           <p><strong>本版涵蓋：</strong>單活動全流程；組合票（套組）與單票的差異設定（Bookyay 拆票種／時段 → Studio 單售顯示與組合包分配）。</p>
         </section>
 
-        <section class="chapter" id="flow">
-          <h2>2. 端到端流程</h2>
-          <div class="flow">
-            <div class="flow-step">
-              <div class="n">1</div>
-              <strong>Bookyay</strong>
-              <span>建立活動、票種、時段、發售時間並發佈</span>
-            </div>
-            <div class="flow-step">
-              <div class="n">2</div>
-              <strong>Creator Studio</strong>
-              <span>對應創作者 → 設定票種／上下架 → 發布</span>
-            </div>
-            <div class="flow-step">
-              <div class="n">3</div>
-              <strong>前台驗收</strong>
-              <span>商店「活動」列表出現新建活動</span>
-            </div>
-          </div>
-          <p class="muted">Bookyay 左側建立流程共 7 步：基本資料 → 詳細資料 → 門票種類 → 門票時段 → 進階設定 → 門票預覽 → 發佈。</p>
-        </section>
-
         <section class="chapter" id="single">
-          <h2>3. 單活動上架</h2>
+          <h2>2. 單活動上架</h2>
 
-          <h3 id="single-bookyay">3.1 Bookyay Organizer</h3>
+          <h3 id="single-bookyay">2.1 Bookyay Organizer</h3>
           <p>從<strong>活動管理</strong>進入，按下列步驟建立一場要在 Ztor 販售的活動。</p>
 
           <!-- S01 -->
@@ -631,7 +614,7 @@
             </div>
           </article>
 
-          <h3 id="single-studio">3.2 Creator Studio</h3>
+          <h3 id="single-studio">2.2 Creator Studio</h3>
           <p>Bookyay 已開啟 <span class="field">Ztor 活動</span> 並發佈後，活動會同步到 <strong>ztor. Creator Studio</strong> 的 <span class="field">創作者活動管理</span>。先對應創作者，再完成設定並發布。</p>
 
           <!-- S09 -->
@@ -948,7 +931,7 @@
             </div>
           </article>
 
-          <h3 id="single-frontend">3.3 前台驗收</h3>
+          <h3 id="single-frontend">2.3 前台驗收</h3>
           <p>Creator Studio 發布成功、且已到上架時間後，到 ztor 商店前台確認活動有正確露出。</p>
 
           <!-- S20 -->
@@ -991,7 +974,7 @@
         </section>
 
         <section class="chapter" id="bundle">
-          <h2>4. 組合票（套組）設定</h2>
+          <h2>3. 組合票（套組）設定</h2>
           <p>組合票的整體流程與單票<strong>基本相同</strong>（仍須走完 Bookyay S01–S08 與 Studio S09–S19 的共通步驟）。差異集中在兩處：</p>
           <ol>
             <li><strong>Bookyay：</strong>把單售與組合要用的庫存，拆成多張「單一票」票種，並各建一個時段。</li>
@@ -1002,7 +985,7 @@
             例：總庫存可拆成 <span class="field">普通票(60張)</span>（單售）與 <span class="field">普通票(40張)</span>（組合包）。名稱裡的張數方便辨識用途，實際庫存／時段人數上限仍以 Bookyay 設定為準。
           </div>
 
-          <h3 id="bundle-bookyay">4.1 Bookyay：拆成多張單一票</h3>
+          <h3 id="bundle-bookyay">3.1 Bookyay：拆成多張單一票</h3>
 
           <article class="step" id="s21">
             <div class="step-head">
@@ -1062,7 +1045,7 @@
             </div>
           </article>
 
-          <h3 id="bundle-studio">4.2 Creator Studio：分配單售與組合包</h3>
+          <h3 id="bundle-studio">3.2 Creator Studio：分配單售與組合包</h3>
           <p>對應創作者、類型、基本資料、場次等步驟與單票相同。差異從 <span class="field">票種與票務</span>／<span class="field">票務商品</span> 開始。</p>
 
           <article class="step" id="s23">
@@ -1263,7 +1246,7 @@
         </section>
 
         <section class="chapter" id="checklist">
-          <h2>5. 上架前檢查清單</h2>
+          <h2>4. 上架前檢查清單</h2>
           <p><strong>Bookyay（共通／單活動）</strong></p>
           <ul class="checklist">
             <li><input type="checkbox" /> 已從 <span class="field">活動管理</span> → <span class="field">新增活動</span> 建立</li>
