@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>商店活動上架手冊（運營）</title>
+  <style>
+    :root {
+      --bg: #f6f5f3;
+      --surface: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #5c5c5c;
+      --line: #e4e1db;
+      --accent: #e11d74;
+      --accent-soft: #fde8f1;
+      --warn: #9a3412;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --ok: #166534;
+      --ok-bg: #f0fdf4;
+      --pending: #6b7280;
+      --pending-bg: #f3f4f6;
+      --sidebar-w: 260px;
+      --max: 920px;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+      --font: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .layout { display: flex; min-height: 100vh; }
+    nav.toc {
+      position: sticky; top: 0; align-self: flex-start;
+      width: var(--sidebar-w); height: 100vh; overflow: auto;
+      background: #1f1f1f; color: #f5f5f5; padding: 28px 18px 40px;
+      flex-shrink: 0;
+    }
+    nav.toc .brand {
+      font-size: 13px; letter-spacing: .04em; text-transform: uppercase;
+      color: #a3a3a3; margin-bottom: 8px;
+    }
+    nav.toc h1 {
+      font-size: 18px; font-weight: 700; margin: 0 0 20px; line-height: 1.35;
+      color: #fff;
+    }
+    nav.toc ol { list-style: none; padding: 0; margin: 0; }
+    nav.toc > ol > li { margin-bottom: 14px; }
+    nav.toc a { color: #d4d4d4; display: block; padding: 4px 8px; border-radius: 6px; font-size: 14px; }
+    nav.toc a:hover { background: #333; color: #fff; text-decoration: none; }
+    nav.toc a.active { background: var(--accent); color: #fff; }
+    nav.toc .sub { margin: 6px 0 0 8px; padding: 0; list-style: none; }
+    nav.toc .sub a { font-size: 13px; color: #a3a3a3; }
+    nav.toc .badge {
+      display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 999px;
+      background: #404040; color: #e5e5e5; margin-left: 6px; vertical-align: middle;
+    }
+    nav.toc .badge.wait { background: #44403c; color: #fde68a; }
+
+    main {
+      flex: 1; min-width: 0;
+      padding: 40px 48px 80px;
+    }
+    .doc {
+      max-width: var(--max); margin: 0 auto;
+    }
+    header.doc-head {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    header.doc-head .meta {
+      color: var(--muted); font-size: 14px; margin: 0 0 8px;
+    }
+    header.doc-head h1 {
+      font-size: 32px; line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.02em;
+    }
+    header.doc-head .lead { margin: 0; color: var(--muted); font-size: 17px; }
+
+    section.chapter {
+      margin: 48px 0;
+      scroll-margin-top: 24px;
+    }
+    section.chapter > h2 {
+      font-size: 26px; margin: 0 0 16px; letter-spacing: -0.02em;
+      padding-bottom: 10px; border-bottom: 2px solid var(--ink);
+    }
+    section.chapter > h3 {
+      font-size: 20px; margin: 32px 0 12px; scroll-margin-top: 24px;
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 16px; padding-left: 1.35em; }
+    li { margin-bottom: 6px; }
+    .muted { color: var(--muted); }
+
+    .callout {
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: 16px 0 20px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .callout.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+    .callout.warn strong { color: #7c2d12; }
+    .callout.ok {
+      background: var(--ok-bg);
+      border-color: #86efac;
+      color: var(--ok);
+    }
+    .callout.pending {
+      background: var(--pending-bg);
+      border-color: #d1d5db;
+      color: var(--pending);
+    }
+    .callout .label {
+      display: block; font-size: 12px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0 8px;
+    }
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+    .flow-step .n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 999px;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .flow-step strong { display: block; margin-bottom: 4px; }
+    .flow-step span { font-size: 13px; color: var(--muted); }
+    @media (max-width: 800px) {
+      .flow { grid-template-columns: 1fr; }
+      .layout { flex-direction: column; }
+      nav.toc { position: relative; width: 100%; height: auto; }
+      main { padding: 24px 16px 64px; }
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin: 24px 0;
+      overflow: hidden;
+      scroll-margin-top: 24px;
+    }
+    .step-head {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff, #fafaf8);
+    }
+    .step-num {
+      flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent);
+      font-weight: 800; font-size: 13px;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .step-head h4 {
+      margin: 0; font-size: 18px; line-height: 1.35;
+    }
+    .step-head .sys {
+      display: block; font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 2px;
+    }
+    .step-body { padding: 18px; }
+    .step-body h5 {
+      margin: 18px 0 8px; font-size: 13px; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .step-body h5:first-child { margin-top: 0; }
+    .shot {
+      margin: 12px 0 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111;
+    }
+    .shot img {
+      display: block; width: 100%; height: auto;
+      background: #fff;
+      cursor: zoom-in;
+    }
+    .shot img:hover { opacity: .96; }
+    .shot figcaption {
+      padding: 8px 12px; font-size: 13px; color: #d4d4d4; background: #1f1f1f;
+    }
+    .shot figcaption::after {
+      content: " · 點擊圖片放大";
+      color: #a3a3a3;
+    }
+
+    /* Lightbox：點擊截圖放大（相對視窗正中，不受左側目錄影響） */
+    .lightbox {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10000;
+      display: none;
+      margin: 0;
+      padding: 0;
+      background: rgba(0, 0, 0, .82);
+      cursor: zoom-out;
+      overflow: hidden;
+    }
+    .lightbox.is-open { display: block; }
+    body.lightbox-open { overflow: hidden; }
+    .lightbox__panel {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: max-content;
+      max-width: calc(100vw - 48px);
+      max-height: calc(100vh - 48px);
+      padding: 0;
+      margin: 0;
+      cursor: default;
+      box-sizing: border-box;
+    }
+    .lightbox__img {
+      display: block;
+      max-width: calc(100vw - 48px);
+      max-height: calc(100vh - 96px);
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+      box-shadow: 0 16px 48px rgba(0,0,0,.45);
+      background: #fff;
+    }
+    .lightbox__cap {
+      margin: 10px 0 0;
+      text-align: center;
+      color: #e5e5e5;
+      font-size: 14px;
+      max-width: calc(100vw - 48px);
+    }
+    .lightbox__close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 1;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 999px;
+      background: #fff;
+      color: #111;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    }
+    .lightbox__close:hover { background: var(--accent); color: #fff; }
+    .lightbox__hint {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      margin: 0;
+      color: #a3a3a3;
+      font-size: 12px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    code, .field {
+      font-family: ui-monospace, "SF Mono", Consolas, monospace;
+      font-size: 0.92em;
+      background: #f3f1ec;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .checklist {
+      list-style: none; padding: 0; margin: 12px 0 0;
+    }
+    .checklist li {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 8px; background: #fff; margin-bottom: 8px;
+    }
+    .checklist input { margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav class="toc" aria-label="目錄">
+      <div class="brand">Ztor · 運營 SOP</div>
+      <h1>商店活動上架手冊</h1>
+      <ol>
+        <li><a href="#about">1. 用途與範圍</a></li>
+        <li><a href="#flow">2. 端到端流程</a></li>
+        <li>
+          <a href="#single">3. 單活動上架</a>
+          <ol class="sub">
+            <li><a href="#single-bookyay">3.1 Bookyay</a></li>
+            <li><a href="#single-studio">3.2 Creator Studio</a></li>
+            <li><a href="#single-frontend">3.3 前台驗收</a></li>
+          </ol>
+        </li>
+        <li><a href="#bundle">4. 組合票（套組）</a></li>
+        <li><a href="#checklist">5. 上架前檢查清單</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <div class="doc">
+        <header class="doc-head">
+          <p class="meta">內部運營 · 繁體中文（香港） · 初稿（單活動 + 組合票差異已寫）</p>
+          <h1>商店活動上架手冊</h1>
+        </header>
+
+        <section class="chapter" id="about">
+          <h2>1. 這份手冊給誰用／不涵蓋什麼</h2>
+          <p><strong>給誰用：</strong>負責把活動上到 Ztor 商店的內部運營。</p>
+          <p><strong>本版涵蓋：</strong>單活動全流程；組合票（套組）與單票的差異設定（Bookyay 拆票種／時段 → Studio 單售顯示與組合包分配）。</p>
+        </section>
+
+        <section class="chapter" id="flow">
+          <h2>2. 端到端流程</h2>
+          <div class="flow">
+            <div class="flow-step">
+              <div class="n">1</div>
+              <strong>Bookyay</strong>
+              <span>建立活動、票種、時段、發售時間並發佈</span>
+            </div>
+            <div class="flow-step">
+              <div class="n">2</div>
+              <strong>Creator Studio</strong>
+              <span>對應創作者 → 設定票種／上下架 → 發布</span>
+            </div>
+            <div class="flow-step">
+              <div class="n">3</div>
+              <strong>前台驗收</strong>
+              <span>商店「活動」列表出現新建活動</span>
+            </div>
+          </div>
+          <p class="muted">Bookyay 左側建立流程共 7 步：基本資料 → 詳細資料 → 門票種類 → 門票時段 → 進階設定 → 門票預覽 → 發佈。</p>
+        </section>
+
+        <section class="chapter" id="single">
+          <h2>3. 單活動上架</h2>
+
+          <h3 id="single-bookyay">3.1 Bookyay Organizer</h3>
+          <p>從<strong>活動管理</strong>進入，按下列步驟建立一場要在 Ztor 販售的活動。</p>
+
+          <!-- S01 -->
+          <article class="step" id="s01">
+            <div class="step-head">
+              <span class="step-num">S01</span>
+              <div>
+                <h4>活動列表 · 新增活動<span class="sys">BOOKYAY Organizer · 活動管理</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>進入活動管理，開始建立新活動。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>左側選單點選 <span class="field">活動管理</span>。</li>
+                <li>主區標題為 <span class="field">活動</span>；可用上方條件搜尋既有活動。</li>
+                <li>點右上角粉紅按鈕 <span class="field">新增活動</span>。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/bookyay/S01-活動列表.png" alt="Bookyay 活動列表，含新增活動按鈕" />
+                <figcaption>活動列表 · 通路欄可看到「Ztor」活動</figcaption>
+              </figure>
+              <h5>常見錯法</h5>
+              <ul>
+                <li>誤進 <span class="field">ETS活動管理</span>／<span class="field">票務活動管理</span> 等其他選單，本流程請用 <span class="field">活動管理</span>。</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- S02 -->
+          <article class="step" id="s02">
+            <div class="step-head">
+              <span class="step-num">S02</span>
+              <div>
+                <h4>基本資料 · 開啟 Ztor 活動<span class="sys">步驟 1／7 · 基本資料</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>填寫活動基本欄位，並標記為 Ztor 販售活動、選定幣種。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>填寫主辦、類別、國家／地區、人數、活動語言等基本資料（依實際活動）。</li>
+                <li>捲到表單下方，開啟 <span class="field">Ztor 活動</span> 開關（畫面說明：於 Ztor 販售（整場））。</li>
+                <li>在必填欄位 <span class="field">Ztor 幣種</span> 選擇對應幣種（例如 TWD、HKD）。</li>
+                <li>完成後繼續下一步（或依畫面按鈕進入後續步驟）。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">Ztor 注意 · S02</span>
+                在 Ztor 上架的活動<strong>必須開啟</strong> <span class="field">Ztor 活動</span> 開關，並<strong>選擇相應的幣種</strong>（<span class="field">Ztor 幣種</span>）。未開啟或未選幣種，後續無法正確在商店販售。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/bookyay/S02-新建活動-基本資料.png" alt="基本資料頁，Ztor 活動開關與 Ztor 幣種" />
+                <figcaption>基本資料底部：Ztor 活動已開啟，並已選擇 Ztor 幣種</figcaption>
+              </figure>
+              <h5>填寫規範</h5>
+              <ul>
+                <li><span class="field">Ztor 活動</span>：必須為開啟（粉紅）。</li>
+                <li><span class="field">Ztor 幣種</span>：必填；與該活動在 Ztor 的定價幣種一致。</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- S03 -->
+          <article class="step" id="s03">
+            <div class="step-head">
+              <span class="step-num">S03</span>
+              <div>
+                <h4>詳細資料<span class="sys">步驟 2／7 · 詳細資料</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>補齊地點、圖片、詳情、包括項目、攜帶物品、須知、條款等內容，供活動頁展示。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>左側「詳細資料」下依序完成子項，例如：
+                  <span class="field">地點</span>、
+                  <span class="field">活動圖片</span>、
+                  <span class="field">活動詳情</span>、
+                  <span class="field">活動包括</span>、
+                  <span class="field">需要攜帶的物品</span>、
+                  <span class="field">活動須知</span>、
+                  <span class="field">條款及細則</span>。
+                </li>
+                <li>在 <span class="field">地點</span>：填寫必填 <span class="field">地區</span>，以及 <span class="field">集合地點</span>、<span class="field">交通</span>（如適用）。</li>
+                <li>各子項完成後進入下一步 <span class="field">門票種類</span>。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/bookyay/S03-新建活動-詳細資料.png" alt="詳細資料 · 地點" />
+                <figcaption>詳細資料 · 地點（地區／集合地點／交通）</figcaption>
+              </figure>
+              <h5>填寫規範</h5>
+              <ul>
+                <li>前台會用到的文案、圖片請在此步一次填妥；之後若在 Studio 還有覆寫欄位，以實際流程為準（Studio 章待補）。</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- S04 -->
+          <article class="step" id="s04">
+            <div class="step-head">
+              <span class="step-num">S04</span>
+              <div>
+                <h4>門票種類（票種設定）<span class="sys">步驟 3／7 · 門票種類</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>新增本活動可售的票種（名稱、幣種、價格等）。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>在門票列表開啟 <span class="field">新增門票</span>（或同等入口）。</li>
+                <li>填寫 <span class="field">門票名稱</span>、<span class="field">現幣</span>、簡介等。</li>
+                <li>確認 <span class="field">每張門票人數</span> 為 <strong>1</strong>。</li>
+                <li>確認<strong>不要勾選</strong> <span class="field">按門票人數生成門票QR Code</span>。</li>
+                <li>依需要設定折扣、早鳥、限購、手續費等選項後按 <span class="field">儲存</span>。</li>
+                <li>可重複新增多個票種（例如不同庫存檔的普通票）。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">Ztor 注意 · S04</span>
+                <ul style="margin:8px 0 0; padding-left:1.2em;">
+                  <li><span class="field">每張門票人數</span> <strong>固定為 1</strong>，且不可更改（對 Ztor 活動）。</li>
+                  <li><strong>不可勾選</strong> <span class="field">按門票人數生成門票QR Code</span>。</li>
+                </ul>
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/bookyay/S04-票種設定.png" alt="新增門票彈窗：每張門票人數為 1，QR 選項未勾選" />
+                <figcaption>新增門票 · 每張門票人數 = 1，未勾選按人數生成 QR</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S05 -->
+          <article class="step" id="s05">
+            <div class="step-head">
+              <span class="step-num">S05</span>
+              <div>
+                <h4>門票時段設定<span class="sys">步驟 4／7 · 門票時段</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>為活動建立時段，並把票種掛到時段上。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>開啟 <span class="field">新增時段</span>。</li>
+                <li>選擇 <span class="field">單次活動</span> 或 <span class="field">重覆活動</span>（一般單場用單次）。</li>
+                <li>填寫必填 <span class="field">時段人數上限</span>。</li>
+                <li>在 <span class="field">門票種類</span> <strong>只選一個</strong>票種。</li>
+                <li>設定 <span class="field">活動開始日期</span>／時間與 <span class="field">活動完結日期</span>／時間（24 小時制）。</li>
+                <li>按 <span class="field">儲存</span>。若有多個票種要賣，請<strong>各建一個時段</strong>，每個時段各掛一個票種。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">Ztor 注意 · S05</span>
+                <strong>每個時段僅可設定一個票種。</strong>若同一時段勾選多個票種，Creator Studio <strong>只會取第一個</strong>，其餘不會正確帶入。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/bookyay/S05-門票時段設定.png" alt="新增時段：門票種類僅選一個" />
+                <figcaption>新增時段 · 門票種類請只選一個</figcaption>
+              </figure>
+              <h5>常見錯法</h5>
+              <ul>
+                <li>同一時段一次勾多個票種「圖方便」→ Studio 只認第一個。</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- S06 -->
+          <article class="step" id="s06">
+            <div class="step-head">
+              <span class="step-num">S06</span>
+              <div>
+                <h4>進階設定<span class="sys">步驟 5／7 · 進階設定</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>通過 Bookyay 進階選項頁；Ztor 活動無需改動此頁。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>進入 <span class="field">進階設定</span>（送貨服務、QR CODE 門票設定、保護頁等）。</li>
+                <li><strong>不要修改</strong>任何選項，直接按 <span class="field">下一步</span>。</li>
+              </ol>
+              <div class="callout ok">
+                <span class="label">Ztor 注意 · S06</span>
+                Ztor 活動<strong>無需修改進階設定</strong>，維持預設（皆不勾選）即可，直接 <span class="field">下一步</span>。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/bookyay/S06-進階設定.png" alt="進階設定頁，各選項未勾選，右下為下一步" />
+                <figcaption>進階設定 · 不改動，按「下一步」</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S07 -->
+          <article class="step" id="s07">
+            <div class="step-head">
+              <span class="step-num">S07</span>
+              <div>
+                <h4>門票預覽<span class="sys">步驟 6／7 · 門票預覽</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>Bookyay 提供門票樣式預覽；Ztor 流程可略過。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>進入 <span class="field">門票預覽</span>。</li>
+                <li><strong>無需操作預覽</strong>，直接按 <span class="field">下一步</span>。</li>
+              </ol>
+              <div class="callout ok">
+                <span class="label">Ztor 注意 · S07</span>
+                Ztor 活動<strong>無需理會該預覽功能</strong>，直接 <span class="field">下一步</span>。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/bookyay/S07-門票預覽.png" alt="門票預覽頁，右下為下一步" />
+                <figcaption>門票預覽 · 略過，按「下一步」</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S08 -->
+          <article class="step" id="s08">
+            <div class="step-head">
+              <span class="step-num">S08</span>
+              <div>
+                <h4>發佈活動<span class="sys">步驟 7／7 · 發佈</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>設定門票發售時間並完成發佈。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>在 <span class="field">發售時間</span> 選擇適合的方式（例如 <span class="field">自定義門票發售時間</span>）。</li>
+                <li>設定 <span class="field">門票發售日期</span>／時間與 <span class="field">門票停售日期</span>／時間。</li>
+                <li><span class="field">活動主題</span> 等其餘區塊：Ztor 活動<strong>無需設定</strong>，可保持不勾選。</li>
+                <li>確認後按 <span class="field">完成及發佈</span>（或依流程按 <span class="field">完成</span>）。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">Ztor 注意 · S08</span>
+                <strong>設定好發售時間即可發佈</strong>；其它設定（例如活動主題）對 Ztor 活動來說無需設定。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/bookyay/S08-發佈活動.png" alt="發佈頁：已設定發售時間，活動主題未勾選" />
+                <figcaption>發佈 · 重點是發售時間；活動主題可略過</figcaption>
+              </figure>
+              <h5>發佈後</h5>
+              <p class="muted">畫面提示發佈待批核成功後活動才正式上線。批核後請到 Creator Studio（S09 起）繼續對應與發布，再到前台（S20）驗收。</p>
+            </div>
+          </article>
+
+          <h3 id="single-studio">3.2 Creator Studio</h3>
+          <p>Bookyay 已開啟 <span class="field">Ztor 活動</span> 並發佈後，活動會同步到 <strong>ztor. Creator Studio</strong> 的 <span class="field">創作者活動管理</span>。先對應創作者，再完成設定並發布。</p>
+
+          <!-- S09 -->
+          <article class="step" id="s09">
+            <div class="step-head">
+              <span class="step-num">S09</span>
+              <div>
+                <h4>創作者活動管理 · 確認活動已匯入<span class="sys">Creator Studio · 創作者活動管理</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>確認 Bookyay 的 Ztor 活動已出現在列表中。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>左側選單進入 <span class="field">創作者活動管理</span>。</li>
+                <li>在列表中尋找剛在 Bookyay 建立／發佈的活動（可看名稱、幣種、bookyay 來源名稱）。</li>
+                <li>若<strong>沒有出現</strong>，點右上角 <span class="field">重新檢查</span>，等待同步後再搜尋。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">注意 · S09</span>
+                在 Bookyay 後端設定的 Ztor 活動會在此顯示；若沒有出現，請點擊右上角 <span class="field">重新檢查</span>。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S09-創作者活動管理.png" alt="創作者活動管理列表與重新檢查按鈕" />
+                <figcaption>創作者活動管理 · 右上角「重新檢查」</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S10 -->
+          <article class="step" id="s10">
+            <div class="step-head">
+              <span class="step-num">S10</span>
+              <div>
+                <h4>將活動對應到創作者<span class="sys">狀態：待對應創作者</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>把匯入的活動關聯到某一創作者，之後才能繼續設定票務。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>找到狀態為 <span class="field">待對應創作者</span> 的活動列。</li>
+                <li>點 <span class="field">對應創作者</span>。</li>
+                <li>在彈窗確認活動／主辦方後，於 <span class="field">創作者</span> 搜尋名稱或店鋪識別並選取。</li>
+                <li>按 <span class="field">對應此創作者</span>。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">注意 · S10</span>
+                必須先將活動關聯到某一創作者，才能進入後續設定。找不到創作者時，可依畫面提示到 <span class="field">Creator 管理</span> 建立。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S10-將活動關聯到創作者.png" alt="對應創作者彈窗" />
+                <figcaption>對應創作者 · 搜尋並選取創作者後確認</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S11 -->
+          <article class="step" id="s11">
+            <div class="step-head">
+              <span class="step-num">S11</span>
+              <div>
+                <h4>繼續設定<span class="sys">狀態：待設定</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>進入該活動的建立／編輯流程。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>對應成功後，活動狀態會變為 <span class="field">待設定</span>（或可繼續編輯的狀態）。</li>
+                <li>點該列的 <span class="field">繼續設定 &gt;</span>。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S11-選擇繼續設定.png" alt="活動列上的繼續設定按鈕" />
+                <figcaption>點「繼續設定 &gt;」進入建立活動流程</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S12 -->
+          <article class="step" id="s12">
+            <div class="step-head">
+              <span class="step-num">S12</span>
+              <div>
+                <h4>選擇活動類型<span class="sys">建立活動 · 類型</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>選定活動類型（影響後續表單與前台類型標籤）。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>在 <span class="field">要辦哪種活動？</span> 畫面選擇類型，例如：
+                  <span class="field">演唱會</span>、
+                  <span class="field">見面會</span>、
+                  <span class="field">音樂節</span>、
+                  <span class="field">發表派對</span> 等。
+                </li>
+                <li>選定後進入基本資料。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S12-選擇活動類型.png" alt="選擇活動類型卡片" />
+                <figcaption>選擇活動類型（類型決定後續會看到哪些設定）</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S13 -->
+          <article class="step" id="s13">
+            <div class="step-head">
+              <span class="step-num">S13</span>
+              <div>
+                <h4>設定基本資料<span class="sys">步驟：基本資料</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>確認活動名稱、亮點、國家、語言、活動描述等；多數資料會由 Bookyay 自動帶入。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>核對 <span class="field">活動名稱</span>；可依需要填寫 <span class="field">亮點</span>。</li>
+                <li>確認 <span class="field">國家</span>、<span class="field">語言</span>、<span class="field">活動描述</span> 等（帶鎖圖示的欄位多為 Bookyay 帶入）。</li>
+                <li>可按 <span class="field">立即儲存</span>；確認無誤後按 <span class="field">下一步</span>。</li>
+              </ol>
+              <div class="callout ok">
+                <span class="label">注意 · S13</span>
+                設定及確認基本資料；<strong>多數資料會自動從 Bookyay 帶入</strong>，請以核對為主，勿任意改掉已鎖定／同步欄位（除非流程允許）。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S13-設定基本資料.png" alt="基本資料編輯與右側預覽" />
+                <figcaption>基本資料 · 右側為即時預覽</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S14 -->
+          <article class="step" id="s14">
+            <div class="step-head">
+              <span class="step-num">S14</span>
+              <div>
+                <h4>設定場次（時間及場地）<span class="sys">步驟：場次</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>確認活動日期、開始／結束時間、場地名稱等資訊。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>核對 <span class="field">活動日期</span>、<span class="field">開始時間</span>、<span class="field">結束時間</span>、<span class="field">場地名稱</span> 等。</li>
+                <li>多數欄位同樣由 Bookyay 帶入（可能帶鎖）；確認後按 <span class="field">下一步</span>。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S14-設定場次.png" alt="場次：日期時間與場地" />
+                <figcaption>場次 · 時間與場地資訊</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S15 -->
+          <article class="step" id="s15">
+            <div class="step-head">
+              <span class="step-num">S15</span>
+              <div>
+                <h4>設定單票票種<span class="sys">步驟：票種與票務</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>檢視已帶入的單票票種卡片，必要時進入編輯。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>在 <span class="field">票種與票務</span> 確認各票種卡片（名稱、總價／票價等）。</li>
+                <li>若要調整購買條件或顯示，點該票種的 <span class="field">編輯</span>（見 S16）。</li>
+                <li>確認後按 <span class="field">下一步</span>。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S15-設定票種.png" alt="票種與票務列表" />
+                <figcaption>票種與票務 · 點「編輯」進入票種詳情</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S16 -->
+          <article class="step" id="s16">
+            <div class="step-head">
+              <span class="step-num">S16</span>
+              <div>
+                <h4>編輯票種<span class="sys">票種編輯彈窗</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>編輯單一票種的配額顯示、購買條件、是否在活動頁單售顯示等。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>點票種 <span class="field">編輯</span> 開啟彈窗。</li>
+                <li>檢視單售配額／可賣張數等（庫存由 Bookyay 帶入；未發布前可能顯示「尚未發布，暫無實際庫存資料」）。</li>
+                <li>依需要 <span class="field">+ 新增條件</span>，或調整 <span class="field">顯示</span> 開關。</li>
+                <li>按 <span class="field">儲存</span> 返回票種列表。</li>
+              </ol>
+              <div class="callout ok">
+                <span class="label">注意 · S16</span>
+                點擊票種編輯後開始編輯；<strong>庫存由 Bookyay 帶入</strong>。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S16-票種編輯.png" alt="票種編輯：配額、條件、顯示開關" />
+                <figcaption>票種編輯 · 庫存／配額來自 Bookyay</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S17 -->
+          <article class="step" id="s17">
+            <div class="step-head">
+              <span class="step-num">S17</span>
+              <div>
+                <h4>票務商品（單票略過）<span class="sys">步驟：票務商品</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>此步用於將門票與商品組成套組；<strong>單票活動無需設定</strong>。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>進入 <span class="field">票務商品</span>。</li>
+                <li><strong>不要</strong>按 <span class="field">+ 新增組合包</span>（單票流程）。</li>
+                <li>直接按 <span class="field">下一步</span>。</li>
+              </ol>
+              <div class="callout ok">
+                <span class="label">注意 · S17</span>
+                <strong>單票無需設定票務商品</strong>，維持「尚未建立組合包」即可，直接下一步。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S17-票務商品.png" alt="票務商品頁：尚未建立組合包" />
+                <figcaption>票務商品 · 單票略過，直接下一步</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S18 -->
+          <article class="step" id="s18">
+            <div class="step-head">
+              <span class="step-num">S18</span>
+              <div>
+                <h4>發布設定 · 上下架時間<span class="sys">步驟：發布設定</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>設定活動在商店的上架方式與時間（以及可選的定時下架）。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>確認 <span class="field">取票方式</span>（Ztor 活動通常為 <span class="field">電子門票</span>，可能已鎖定）。</li>
+                <li>在 <span class="field">上架設定</span> 選擇：
+                  <span class="field">不上架</span>／
+                  <span class="field">立刻上架</span>／
+                  <span class="field">定時上架</span>。
+                </li>
+                <li>若選定時上架，務必填寫 <span class="field">上架日期與時間</span>。</li>
+                <li>依需要開啟 <span class="field">定時下架</span> 並填時間。</li>
+                <li>按 <span class="field">下一步</span>。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">注意 · S18</span>
+                請設定好上下架時間（或立刻上架）。選 <span class="field">定時上架</span> 卻未填日期時間時，畫面會擋下並提示必填。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S18-發佈設定.png" alt="發布設定：上架方式與時間" />
+                <figcaption>發布設定 · 上架／下架時間</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- S19 -->
+          <article class="step" id="s19">
+            <div class="step-head">
+              <span class="step-num">S19</span>
+              <div>
+                <h4>預覽與發佈<span class="sys">步驟：預覽與發佈</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>預覽活動頁，確認發布前核查皆通過後正式發布。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>核對中央預覽（標題、日期、場地、票價、購票按鈕等）。</li>
+                <li>右側 <span class="field">發布前核查</span> 應全數打勾，並顯示類似 <span class="field">全部就緒，可以發布</span>。</li>
+                <li>可按 <span class="field">重新整理預覽</span> 再確認一次。</li>
+                <li>確認無誤後按 <span class="field">發布活動</span>。</li>
+              </ol>
+              <div class="callout ok">
+                <span class="label">注意 · S19</span>
+                預覽確認後即可發佈。發布成功後再到前台驗收。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S19-預覽.png" alt="預覽與發佈：核查清單與發布活動按鈕" />
+                <figcaption>預覽與發佈 · 確認後按「發布活動」</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <h3 id="single-frontend">3.3 前台驗收</h3>
+          <p>Creator Studio 發布成功、且已到上架時間後，到 ztor 商店前台確認活動有正確露出。</p>
+
+          <!-- S20 -->
+          <article class="step" id="s20">
+            <div class="step-head">
+              <span class="step-num">S20</span>
+              <div>
+                <h4>活動列表出現新建的活動<span class="sys">ztor 前台 · 商店 → 活動</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>確認剛上架的單活動已出現在商店「活動」列表，卡片資訊與後台設定一致。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>開啟 ztor 前台，進入商店後切到 <span class="field">活動</span> 分頁。</li>
+                <li>可依類型篩選（如 <span class="field">全部</span>、<span class="field">演唱會</span>、<span class="field">音樂節</span>、<span class="field">共看派對</span>、<span class="field">套組</span>）協助查找。</li>
+                <li>在卡片網格中找到新建活動，核對：
+                  <ul>
+                    <li>活動名稱／主視覺</li>
+                    <li>類型標籤（與 Studio 所選類型一致）</li>
+                    <li>日期／場地或線上場次摘要</li>
+                    <li>售價或「XX 起」（幣種應與 <span class="field">Ztor 幣種</span>／定價一致）</li>
+                    <li>售賣狀態相關標籤（如即將開賣、售票中、已結束等）</li>
+                  </ul>
+                </li>
+                <li>可再點進詳情頁確認購票入口。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">驗收注意 · S20</span>
+                若列表找不到：確認 Studio 已按 <span class="field">發布活動</span>、上架時間已到（或為立刻上架），並核對前台環境／篩選條件是否正確。定時上架未到時間時，列表可能仍看不到。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/frontend/S20-活動列表出現新建的活動.png" alt="商店活動列表，新建活動出現在卡片網格" />
+                <figcaption>商店 · 活動列表出現新建活動</figcaption>
+              </figure>
+            </div>
+          </article>
+        </section>
+
+        <section class="chapter" id="bundle">
+          <h2>4. 組合票（套組）設定</h2>
+          <p>組合票的整體流程與單票<strong>基本相同</strong>（仍須走完 Bookyay S01–S08 與 Studio S09–S19 的共通步驟）。差異集中在兩處：</p>
+          <ol>
+            <li><strong>Bookyay：</strong>把單售與組合要用的庫存，拆成多張「單一票」票種，並各建一個時段。</li>
+            <li><strong>Creator Studio：</strong>單售票設為顯示；組合用票設為隱藏，並在 <span class="field">票務商品</span> 新增組合包掛上該票。</li>
+          </ol>
+          <div class="callout warn">
+            <span class="label">核心概念</span>
+            例：總庫存可拆成 <span class="field">普通票(60張)</span>（單售）與 <span class="field">普通票(40張)</span>（組合包）。名稱裡的張數方便辨識用途，實際庫存／時段人數上限仍以 Bookyay 設定為準。
+          </div>
+
+          <h3 id="bundle-bookyay">4.1 Bookyay：拆成多張單一票</h3>
+
+          <article class="step" id="s21">
+            <div class="step-head">
+              <span class="step-num">S21</span>
+              <div>
+                <h4>將單售與組合票設成多張單一票<span class="sys">Bookyay · 門票種類</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>在 Bookyay 用「多個票種」分開單售庫存與組合包庫存（不是在 Bookyay 建組合包）。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>進入 <span class="field">門票種類</span>，以 <span class="field">新增門票</span> 建立多張票（每張仍遵守單票規則：人數 = 1、勿勾人數 QR）。</li>
+                <li>門票名稱建議標明用途與張數，例如：
+                  <span class="field">普通票(60張)</span>、<span class="field">普通票(40張)</span>。</li>
+                <li>各自設定現價等後儲存。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">注意 · S21</span>
+                單售與組合票都先設成<strong>多張單一票</strong>；之後才在 Creator Studio 決定誰顯示單售、誰進組合包。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/bookyay/S21.png" alt="門票種類列表：普通票60張與普通票40張" />
+                <figcaption>門票種類 · 拆成多張單一票</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" id="s22">
+            <div class="step-head">
+              <span class="step-num">S22</span>
+              <div>
+                <h4>設定組合票與單票的時段<span class="sys">Bookyay · 門票時段</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>為單售票與組合用票各建時段；每個時段仍只掛一個票種。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>進入 <span class="field">門票時段</span>，分別 <span class="field">新增時段</span>。</li>
+                <li>建議時段名稱分清楚用途，例如 <span class="field">單票</span>、<span class="field">組合票</span>。</li>
+                <li>單票時段只選 <span class="field">普通票(60張)</span>；組合票時段只選 <span class="field">普通票(40張)</span>（數字依實際為準）。</li>
+                <li>時段人數上限／庫存與該票種張數對齊後儲存。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">注意 · S22（同 S05）</span>
+                <strong>每個時段僅可設定一個票種</strong>；多票種請拆多個時段，否則 Creator Studio 只會取第一個。
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/bookyay/S22.png" alt="門票時段：組合票掛40張、單票掛60張" />
+                <figcaption>門票時段 · 單票與組合票分時段、各掛一票種</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <h3 id="bundle-studio">4.2 Creator Studio：分配單售與組合包</h3>
+          <p>對應創作者、類型、基本資料、場次等步驟與單票相同。差異從 <span class="field">票種與票務</span>／<span class="field">票務商品</span> 開始。</p>
+
+          <article class="step" id="s23">
+            <div class="step-head">
+              <span class="step-num">S23</span>
+              <div>
+                <h4>編輯要綁定到組合票的票種<span class="sys">Studio · 票種與票務</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>在票種列表找到要進組合包的那張票（例：普通票(40張)），準備改顯示狀態。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>進入 <span class="field">票種與票務</span>，確認單售票與組合用票都已帶入。</li>
+                <li>在要綁定組合包的票種卡片上按 <span class="field">編輯</span>。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S23.png" alt="票種與票務：點普通票40張的編輯" />
+                <figcaption>票種與票務 · 編輯要進組合包的票種</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" id="s24">
+            <div class="step-head">
+              <span class="step-num">S24</span>
+              <div>
+                <h4>隱藏該票種（僅供組合包）<span class="sys">票種編輯 · 上架與顯示</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>讓組合用票不出現在活動頁單售清單，粉絲不能單張買，但仍可放進組合包。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>在編輯彈窗的 <span class="field">上架與顯示</span>，將 <span class="field">顯示</span> <strong>關閉</strong>。</li>
+                <li>按 <span class="field">儲存</span>。</li>
+                <li>單售用的票種（例：普通票(60張)）維持 <span class="field">顯示</span> 開啟，以便單售販賣。</li>
+              </ol>
+              <div class="callout warn">
+                <span class="label">注意 · S24</span>
+                <ul style="margin:8px 0 0;padding-left:1.2em;">
+                  <li><strong>普通票(60張)</strong>：設為顯示 → 單售販賣</li>
+                  <li><strong>普通票(40張)</strong>：設為隱藏 → 之後在組合包添加此門票 → 組合包販賣</li>
+                </ul>
+              </div>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S24.png" alt="票種編輯：顯示開關關閉" />
+                <figcaption>關閉「顯示」· 不單售，仍可進組合包</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" id="s25">
+            <div class="step-head">
+              <span class="step-num">S25</span>
+              <div>
+                <h4>新增組合包<span class="sys">Studio · 票務商品</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>開始建立組合包（單票流程會略過此頁；組合票必須在此設定）。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>進入 <span class="field">票務商品</span>。</li>
+                <li>按 <span class="field">+ 新增組合包</span>。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S25.png" alt="票務商品：尚未建立組合包，點新增組合包" />
+                <figcaption>票務商品 · 新增組合包</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" id="s26">
+            <div class="step-head">
+              <span class="step-num">S26</span>
+              <div>
+                <h4>選擇組合內容<span class="sys">新增組合包 · 選擇組合內容</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>把已隱藏的組合用票（及可選商品）加入組合包。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>在活動票券列表勾選要進組合的票種（例：勾 <span class="field">普通票(40張)</span>；單售的 60 張不勾）。</li>
+                <li>可選：搜尋並加入商品（例：周邊）。</li>
+                <li>按 <span class="field">下一步</span>（其後完成 <span class="field">組合包介紹</span> 文案／主視覺等）。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S26.png" alt="新增組合包：勾選普通票40張與商品" />
+                <figcaption>選擇組合內容 · 加入隱藏票種（可加商品）</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" id="s27">
+            <div class="step-head">
+              <span class="step-num">S27</span>
+              <div>
+                <h4>販售設定（定價／庫存）<span class="sys">新增組合包 · 販售設定</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>確認組合包售價、折扣與可賣組數。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>核對 <span class="field">原價合計</span>／<span class="field">粉絲實付</span>；依需要開啟組合折扣或限時折扣。</li>
+                <li>設定庫存。</li>
+                <li>按 <span class="field">下一步</span>。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S27.png" alt="組合包販售設定：定價與庫存" />
+                <figcaption>販售設定 · 定價與庫存</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" id="s28">
+            <div class="step-head">
+              <span class="step-num">S28</span>
+              <div>
+                <h4>其他設定並完成<span class="sys">新增組合包 · 其他</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>完成組合包精靈最後一步並建立組合包。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>在 <span class="field">其他</span>（例如電影關聯）依需要填寫，或可留空。</li>
+                <li>右側預覽確認內容與價格後，按 <span class="field">完成</span>。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S28.png" alt="新增組合包其他步驟，按完成" />
+                <figcaption>其他 · 按「完成」建立組合包</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" id="s29">
+            <div class="step-head">
+              <span class="step-num">S29</span>
+              <div>
+                <h4>確認組合包已建立<span class="sys">票務商品列表</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>回到票務商品頁，確認組合包卡片內容與價格正確。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>核對組合包名稱、內含票種／商品、售價。</li>
+                <li>無誤後按 <span class="field">下一步</span>，繼續發布設定（與單票相同）。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S29.png" alt="票務商品列表顯示已建立的組合包" />
+                <figcaption>票務商品 · 組合包已出現在列表</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" id="s30">
+            <div class="step-head">
+              <span class="step-num">S30</span>
+              <div>
+                <h4>完成後發佈活動<span class="sys">預覽與發佈</span></h4>
+              </div>
+            </div>
+            <div class="step-body">
+              <h5>目的</h5>
+              <p>預覽確認單售與組合方案後發布。</p>
+              <h5>操作</h5>
+              <ol>
+                <li>走完 <span class="field">發布設定</span>（上下架時間）後進入 <span class="field">預覽與發佈</span>。</li>
+                <li>預覽中應看到單售票（顯示中的票）；隱藏票不應出現在單售清單。</li>
+                <li>發布前核查通過後按 <span class="field">發布活動</span>。</li>
+                <li>再到前台 <span class="field">活動</span> 列表／詳情驗收。</li>
+              </ol>
+              <h5>截圖</h5>
+              <figure class="shot">
+                <img src="assets/creator-studio/S30.png" alt="預覽與發佈：單售票可見，準備發布活動" />
+                <figcaption>預覽與發佈 · 確認後發布活動</figcaption>
+              </figure>
+            </div>
+          </article>
+        </section>
+
+        <section class="chapter" id="checklist">
+          <h2>5. 上架前檢查清單</h2>
+          <p><strong>Bookyay（共通／單活動）</strong></p>
+          <ul class="checklist">
+            <li><input type="checkbox" /> 已從 <span class="field">活動管理</span> → <span class="field">新增活動</span> 建立</li>
+            <li><input type="checkbox" /> <span class="field">Ztor 活動</span> 已開啟，且已選 <span class="field">Ztor 幣種</span></li>
+            <li><input type="checkbox" /> 詳細資料（地點／圖片／文案等）已填</li>
+            <li><input type="checkbox" /> 票種：<span class="field">每張門票人數</span> = 1；未勾選「按門票人數生成門票QR Code」</li>
+            <li><input type="checkbox" /> 每個時段只掛 <strong>一個</strong>票種；多票種已拆成多個時段</li>
+            <li><input type="checkbox" /> 進階設定未改、已下一步</li>
+            <li><input type="checkbox" /> 門票預覽已略過、已下一步</li>
+            <li><input type="checkbox" /> 發售時間已設並已發佈；活動主題等可略過</li>
+          </ul>
+          <p><strong>Creator Studio</strong></p>
+          <ul class="checklist">
+            <li><input type="checkbox" /> 活動已出現在 <span class="field">創作者活動管理</span>（否則已按 <span class="field">重新檢查</span>）</li>
+            <li><input type="checkbox" /> 已 <span class="field">對應創作者</span></li>
+            <li><input type="checkbox" /> 已 <span class="field">繼續設定</span> 並選好活動類型</li>
+            <li><input type="checkbox" /> 基本資料／場次已核對（Bookyay 帶入為主）</li>
+            <li><input type="checkbox" /> 單票票種已確認；庫存來自 Bookyay</li>
+            <li><input type="checkbox" /> 票務商品未建組合包（單票略過）</li>
+            <li><input type="checkbox" /> 上下架時間／方式已設</li>
+            <li><input type="checkbox" /> 預覽核查全過，已按 <span class="field">發布活動</span></li>
+          </ul>
+          <p><strong>前台</strong></p>
+          <ul class="checklist">
+            <li><input type="checkbox" /> 商店 <span class="field">活動</span> 列表已出現新建活動</li>
+            <li><input type="checkbox" /> 卡片名稱、類型、日期／場地摘要、幣種與售價正確</li>
+            <li><input type="checkbox" /> 售賣狀態標籤合理（未到開賣／售賣中／已結束等）</li>
+          </ul>
+          <p><strong>組合票（套組）加檢</strong></p>
+          <ul class="checklist">
+            <li><input type="checkbox" /> Bookyay 已拆多張單一票（例：60 張單售／40 張組合）</li>
+            <li><input type="checkbox" /> 單票與組合票各有時段，且每時段只掛一個票種</li>
+            <li><input type="checkbox" /> Studio：單售票「顯示」開；組合用票「顯示」關</li>
+            <li><input type="checkbox" /> 已新增組合包並加入隱藏票種（可含商品）</li>
+            <li><input type="checkbox" /> 預覽單售清單無隱藏票；已發布活動</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截圖放大" hidden>
+    <div class="lightbox__panel">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="關閉">×</button>
+      <img class="lightbox__img" id="lightbox-img" alt="" />
+      <p class="lightbox__cap" id="lightbox-cap"></p>
+    </div>
+    <p class="lightbox__hint">點擊背景、按 Esc 或 × 關閉</p>
+  </div>
+  <script>
+    (function () {
+      var root = document.getElementById("lightbox");
+      var img = document.getElementById("lightbox-img");
+      var cap = document.getElementById("lightbox-cap");
+      var closeBtn = document.getElementById("lightbox-close");
+      // 掛到 body 最外層，避免受 .layout 側欄 flex 影響置中
+      if (root && root.parentNode !== document.body) {
+        document.body.appendChild(root);
+      }
+
+      function openLightbox(src, alt, caption) {
+        img.src = src;
+        img.alt = alt || "";
+        cap.textContent = caption || alt || "";
+        root.hidden = false;
+        root.classList.add("is-open");
+        document.body.classList.add("lightbox-open");
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        root.classList.remove("is-open");
+        root.hidden = true;
+        document.body.classList.remove("lightbox-open");
+        img.removeAttribute("src");
+      }
+
+      document.querySelectorAll("figure.shot img").forEach(function (el) {
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "button");
+        el.setAttribute("aria-label", (el.alt || "截圖") + "（點擊放大）");
+        function trigger() {
+          var figure = el.closest("figure.shot");
+          var captionEl = figure && figure.querySelector("figcaption");
+          openLightbox(el.currentSrc || el.src, el.alt, captionEl ? captionEl.textContent.replace(/\s*·\s*點擊圖片放大\s*$/, "").trim() : "");
+        }
+        el.addEventListener("click", trigger);
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            trigger();
+          }
+        });
+      });
+
+      closeBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        closeLightbox();
+      });
+      root.addEventListener("click", function (e) {
+        if (e.target === root) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && root.classList.contains("is-open")) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
